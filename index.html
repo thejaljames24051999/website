@@ -1,0 +1,957 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>St. Antony's Church | Perunnermangalam</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        :root {
+            --gold: #c59b55;
+            --dark: #14231f;
+            --cream: #f8f5ef;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #333;
+            background: var(--cream);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            width: 100%;
+            display: block;
+        }
+
+        .topbar {
+            background: var(--dark);
+            color: white;
+            padding: 10px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            gap: 15px;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255,255,255,0.97);
+            box-shadow: 0 3px 20px rgba(0,0,0,0.07);
+        }
+
+        .navbar {
+            max-width: 1250px;
+            margin: auto;
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo img {
+            width: 48px;
+            height: 48px;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .logo h2 {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--dark);
+            font-size: 23px;
+            line-height: 1.1;
+        }
+
+        .logo span {
+            color: var(--gold);
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 12px;
+            font-weight: 500;
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 27px;
+            cursor: pointer;
+        }
+
+        .hero {
+            min-height: 650px;
+            height: 85vh;
+            background:
+                linear-gradient(90deg, rgba(8,20,17,.85), rgba(8,20,17,.35)),
+                url('baner.png') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            padding: 8%;
+            color: white;
+            background-attachment: fixed;
+        }
+
+        .hero-content {
+            max-width: 720px;
+            animation: slideUp 1.2s ease;
+        }
+
+        .hero-content .small-title {
+            color: var(--gold);
+            letter-spacing: 5px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(45px, 7vw, 82px);
+            line-height: 1.05;
+            margin: 20px 0;
+        }
+
+        .hero p {
+            max-width: 550px;
+            color: #e6e6e6;
+            line-height: 1.9;
+            font-size: 14px;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 14px 30px;
+            background: var(--gold);
+            color: white;
+            font-size: 12px;
+            letter-spacing: 1px;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            background: white;
+            color: var(--dark);
+            transform: translateY(-4px);
+        }
+
+        section {
+            padding: 90px 7%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-heading span {
+            color: var(--gold);
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 4px;
+            font-weight: 600;
+        }
+
+        .section-heading h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(35px, 5vw, 52px);
+            color: var(--dark);
+            margin-top: 10px;
+        }
+
+        .section-heading p {
+            max-width: 600px;
+            margin: 12px auto 0;
+            font-size: 13px;
+            line-height: 1.8;
+            color: #777;
+        }
+
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 65px;
+            align-items: center;
+            max-width: 1250px;
+            margin: auto;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            height: 480px;
+            object-fit: cover;
+        }
+
+        .about-image::after {
+            content: "";
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: -20px;
+            bottom: -20px;
+            border: 1px solid var(--gold);
+            z-index: -1;
+        }
+
+        .about-text span {
+            color: var(--gold);
+            font-size: 12px;
+            letter-spacing: 3px;
+            font-weight: 600;
+        }
+
+        .about-text h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 48px;
+            color: var(--dark);
+            margin: 15px 0;
+        }
+
+        .about-text p {
+            color: #777;
+            font-size: 13px;
+            line-height: 2;
+            margin-bottom: 15px;
+        }
+
+        .about-text .btn {
+            margin-top: 15px;
+        }
+
+        .stats {
+            background: var(--dark);
+            color: white;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            text-align: center;
+            padding: 55px 7%;
+        }
+
+        .stat h3 {
+            color: var(--gold);
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 42px;
+        }
+
+        .stat p {
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin-top: 8px;
+        }
+
+        .mass-section {
+            background: #f0ece4;
+        }
+
+        .mass-cards {
+            max-width: 1050px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+        }
+
+        .mass-card {
+            background: white;
+            padding: 35px;
+            text-align: center;
+            border-bottom: 3px solid var(--gold);
+            transition: .4s;
+        }
+
+        .mass-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,.08);
+        }
+
+        .mass-card .icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .mass-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 29px;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .mass-card p {
+            font-size: 14px;
+            color: #777;
+            line-height: 2;
+        }
+
+        .note {
+            text-align: center;
+            font-size: 11px;
+            color: #888;
+            margin-top: 25px;
+        }
+
+        .feast {
+            background:
+                linear-gradient(rgba(13,30,25,.88), rgba(13,30,25,.88)),
+                url('baner.png') center/cover fixed;
+            color: white;
+            text-align: center;
+        }
+
+        .feast h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(38px, 6vw, 60px);
+            margin: 15px 0;
+        }
+
+        .feast p {
+            color: #ddd;
+            font-size: 14px;
+            line-height: 2;
+        }
+
+        .feast-date {
+            color: var(--gold);
+            font-size: 15px;
+            letter-spacing: 3px;
+            margin-top: 20px;
+        }
+
+        .gallery-grid {
+            max-width: 1200px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .gallery-item {
+            height: 280px;
+            overflow: hidden;
+            position: relative;
+            background: #ddd;
+        }
+
+        .gallery-item img {
+            height: 100%;
+            object-fit: cover;
+            transition: .6s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item::after {
+            content: "St. Antony's Church";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 20px;
+            color: white;
+            font-size: 12px;
+            background: linear-gradient(transparent, rgba(0,0,0,.75));
+        }
+
+        .gallery-btn {
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .gallery-btn .btn {
+            margin-top: 0;
+            padding: 15px 35px;
+            cursor: pointer;
+        }
+
+        .contact-section {
+            background: #f0ece4;
+        }
+
+        .contact {
+            max-width: 1100px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .contact-info h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 35px;
+            color: var(--dark);
+            margin-bottom: 25px;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .contact-item .symbol {
+            width: 42px;
+            height: 42px;
+            background: var(--dark);
+            color: var(--gold);
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        .contact-item h4 {
+            font-size: 13px;
+            margin-bottom: 5px;
+            color: var(--dark);
+        }
+
+        .contact-item p {
+            font-size: 12px;
+            color: #777;
+            line-height: 1.8;
+        }
+
+        .map iframe {
+            width: 100%;
+            height: 350px;
+            border: 0;
+        }
+
+        footer {
+            background: #101d19;
+            color: white;
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        footer h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        footer p {
+            color: #aaa;
+            font-size: 11px;
+            line-height: 2;
+        }
+
+        .footer-line {
+            width: 60px;
+            height: 2px;
+            background: var(--gold);
+            margin: 18px auto;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(55px) scale(.97);
+            filter: blur(4px);
+            transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1), filter .9s ease;
+            will-change: opacity, transform;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+        }
+
+        /* BACK TO TOP BUTTON */
+
+        .back-to-top {
+            position: fixed;
+            right: 25px;
+            bottom: 25px;
+            width: 48px;
+            height: 48px;
+            border: none;
+            border-radius: 50%;
+            background: var(--gold);
+            color: white;
+            font-size: 22px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,.22);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(15px);
+            transition: opacity .3s ease, visibility .3s ease, transform .3s ease, background .3s ease;
+            z-index: 999;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .back-to-top:hover {
+            background: var(--dark);
+            transform: translateY(-5px);
+        }
+
+        @media(max-width: 550px) {
+            .back-to-top {
+                right: 16px;
+                bottom: 16px;
+                width: 44px;
+                height: 44px;
+                font-size: 20px;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media(max-width: 850px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 25px;
+                gap: 20px;
+            }
+
+            .nav-links.show {
+                display: flex;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            .about {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .about-image {
+                max-width: 550px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 550px) {
+            .topbar {
+                justify-content: center;
+                text-align: center;
+            }
+
+            .topbar span:last-child {
+                display: none;
+            }
+
+            .logo h2 {
+                font-size: 19px;
+            }
+
+            .hero {
+                min-height: 600px;
+                height: 75vh;
+                background-attachment: scroll;
+            }
+
+            section {
+                padding: 65px 6%;
+            }
+
+            .about-image img {
+                height: 350px;
+            }
+
+            .about-text h2 {
+                font-size: 39px;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .mass-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-item {
+                height: 280px;
+            }
+
+            .map iframe {
+                height: 280px;
+            }
+        }
+
+
+    </style>
+</head>
+
+<body>
+
+    <div class="topbar">
+        <span>✦ Welcome to St. Antony's Church</span>
+        <span>Perunnermangalam, Kerala</span>
+    </div>
+
+    <header>
+        <nav class="navbar">
+            <a href="#home" class="logo">
+                <img src="baner.png" alt="Church Logo">
+                <div>
+                    <h2>St. Antony's Church</h2>
+                    <span>PERUNNERMANGALAM</span>
+                </div>
+            </a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">HOME</a></li>
+                <li><a href="#about">ABOUT</a></li>
+                <li><a href="#mass">MASS TIMINGS</a></li>
+                <li><a href="#feast">FEAST</a></li>
+                <li><a href="#gallery">GALLERY</a></li>
+                <li><a href="#contact">CONTACT</a></li>
+            </ul>
+
+            <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="hero-content">
+                <div class="small-title">FAITH • HOPE • LOVE</div>
+                <h1>Welcome to<br>St. Antony's Church</h1>
+                <p>
+                    A place of prayer, peace and spiritual growth.
+                    Join our parish community in faith, fellowship
+                    and devotion at Perunnermangalam.
+                </p>
+                <a href="#about" class="btn">DISCOVER OUR CHURCH →</a>
+            </div>
+        </section>
+
+        <section id="about">
+            <div class="about">
+                <div class="about-image reveal">
+                    <img src="new.png" alt="St. Antony's Church Perunnermangalam">
+                </div>
+
+                <div class="about-text reveal">
+                    <span>OUR PARISH</span>
+                    <h2>A Home of Faith and Prayer</h2>
+                    <p>
+                        St. Antony's Church, Perunnermangalam, is a
+                        Catholic parish located at Chethy,
+                        Cherthala, Alappuzha district, Kerala.
+                    </p>
+                    <p>
+                        The church community gathers in prayer,
+                        worship and fellowship, celebrating faith
+                        and sharing the love of Christ.
+                    </p>
+                    <p>
+                        The parish has a history dating back to 1963.
+                    </p>
+                    <a href="#contact" class="btn">CONTACT US →</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="stats reveal">
+            <div class="stat">
+                <h3>1963</h3>
+                <p>YEAR ESTABLISHED</p>
+            </div>
+            <div class="stat">
+                <h3>Faith</h3>
+                <p>OUR FOUNDATION</p>
+            </div>
+            <div class="stat">
+                <h3>Love</h3>
+                <p>OUR COMMUNITY</p>
+            </div>
+        </div>
+
+        <section class="mass-section" id="mass">
+            <div class="section-heading reveal">
+                <span>JOIN US IN PRAYER</span>
+                <h2>Holy Mass Timings</h2>
+                <p>
+                    Come together as a community to celebrate
+                    the Holy Eucharist.
+                </p>
+            </div>
+
+            <div class="mass-cards">
+                <div class="mass-card reveal">
+                    <div class="icon">✝</div>
+                    <h3>Sunday Mass</h3>
+                    <p>
+                        Morning: 6:15 AM<br>
+                        Morning: 9:00 AM
+                    </p>
+                </div>
+
+                <div class="mass-card reveal">
+                    <div class="icon">🕊</div>
+                    <h3>Weekday Mass</h3>
+                    <p>
+                        Monday – Saturday<br>
+                        Morning: 7:00 AM
+                    </p>
+                </div>
+            </div>
+
+            <p class="note">
+                * Please confirm the latest Mass timings with the parish before visiting.
+            </p>
+        </section>
+
+        <section class="feast" id="feast">
+            <div class="reveal">
+                <span class="small-title">OUR PATRON SAINT</span>
+                <h2>Feast of St. Antony</h2>
+                <p>
+                    With faith and devotion, we celebrate the feast
+                    of our patron saint, St. Antony.
+                    May his blessings guide our parish community.
+                </p>
+                <div class="feast-date">JUNE 13</div>
+            </div>
+        </section>
+
+        <section id="gallery">
+            <div class="section-heading reveal">
+                <span>OUR MEMORIES</span>
+                <h2>Church Gallery</h2>
+                <p>
+                    Moments of prayer, celebration and fellowship
+                    from our parish community.
+                </p>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-item reveal">
+                    <img src="baner.png" alt="Church">
+                </div>
+
+                <div class="gallery-item reveal">
+                    <img src="church1.png" alt="Church image">
+                </div>
+
+                <div class="gallery-item reveal">
+                    <img src="new.png" alt="Church view">
+                </div>
+
+            </div>
+
+
+            <div class="gallery-btn">
+    <a href="gallery.html" class="btn">VIEW ALL PHOTOS →</a>
+</div>
+
+            
+        </section>
+
+        <section class="contact-section" id="contact">
+            <div class="section-heading reveal">
+                <span>GET IN TOUCH</span>
+                <h2>Contact Our Church</h2>
+                <p>
+                    We welcome you to visit and be part of our
+                    parish community.
+                </p>
+            </div>
+
+            <div class="contact">
+                <div class="contact-info reveal">
+                    <h3>Visit Us</h3>
+
+                    <div class="contact-item">
+                        <div class="symbol">⌖</div>
+                        <div>
+                            <h4>Church Address</h4>
+                            <p>
+                                St. Antony's Church,<br>
+                                Perunnermangalam, Chethy P.O.,<br>
+                                Cherthala, Alappuzha,<br>
+                                Kerala – 688533
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="symbol">☎</div>
+                        <div>
+                            <h4>Phone Number</h4>
+                            <p>
+                                <a href="tel:04782862365">0478 286 2365</a>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="symbol">✉</div>
+                        <div>
+                            <h4>Location</h4>
+                            <p>Perunnermangalam, Kerala, India</p>
+                        </div>
+                    </div>
+
+                    <a class="btn"
+                       href="https://maps.app.goo.gl/1Ggn49wSSqpvjURbA"
+                       target="_blank">
+                        GET DIRECTIONS →
+                    </a>
+                </div>
+
+                <div class="map reveal">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3933.5713408521365!2d76.2999589!3d9.63212715!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b087d641e3e12ff%3A0x63a69522f18c1ab4!2sJ8J2%2BR25%20St.Antony's%20Church%2C%20SH66%2C%20Perunneermangalam%2C%20Mararikkulam%20North%2C%20Keralam%20688530!5e0!3m2!1sen!2sin!4v1797837208182!5m2!1sen!2sin"
+                        loading="lazy"
+                        title="St Antony's Church location"
+                        allowfullscreen=""
+                        referrerpolicy="strict-origin-when-cross-origin">
+                    </iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <button class="back-to-top" id="backToTop" aria-label="Back to top" title="Back to top">↑</button>
+
+    <footer>
+        <h2>St. Antony's Church</h2>
+        <p>Perunnermangalam, Chethy P.O., Cherthala, Kerala</p>
+        <div class="footer-line"></div>
+        <p>Faith • Hope • Love</p>
+        <p>© 2026 St. Antony's Church. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        const menuBtn = document.getElementById("menuBtn");
+        const navLinks = document.getElementById("navLinks");
+
+        menuBtn.addEventListener("click", function () {
+            navLinks.classList.toggle("show");
+
+            if (navLinks.classList.contains("show")) {
+                menuBtn.innerHTML = "✕";
+            } else {
+                menuBtn.innerHTML = "☰";
+            }
+        });
+
+        document.querySelectorAll(".nav-links a").forEach(function(link) {
+            link.addEventListener("click", function() {
+                navLinks.classList.remove("show");
+                menuBtn.innerHTML = "☰";
+            });
+        });
+
+        const revealElements = document.querySelectorAll(".reveal");
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("active");
+                }
+            });
+        }, {
+            threshold: 0.15
+        });
+
+        revealElements.forEach(function(element) {
+            observer.observe(element);
+        });
+
+        const backToTop = document.getElementById("backToTop");
+
+        window.addEventListener("scroll", function() {
+            if (window.scrollY > 350) {
+                backToTop.classList.add("show");
+            } else {
+                backToTop.classList.remove("show");
+            }
+        });
+
+        backToTop.addEventListener("click", function() {
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+        });
+    </script>
+
+</body>
+</html>
