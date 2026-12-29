@@ -490,6 +490,17 @@
             margin: 18px auto;
         }
 
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gold);
+            z-index: 2000;
+            transition: width .08s linear;
+        }
+
         .reveal {
             opacity: 0;
             transform: translateY(55px) scale(.97);
@@ -498,9 +509,79 @@
             will-change: opacity, transform;
         }
 
+        .reveal.from-left {
+            transform: translateX(-55px);
+        }
+
+        .reveal.from-right {
+            transform: translateX(55px);
+        }
+
+        .reveal.active,
+        .reveal.from-left.active,
+        .reveal.from-right.active {
+            opacity: 1;
+            transform: translate(0, 0) scale(1);
+            filter: blur(0);
+        }
+
+        .mass-card,
+        .contact-item,
+        .gallery-item,
+        .stat {
+            transition: transform .4s ease, box-shadow .4s ease;
+        }
+
+        .gallery-item {
+            border-radius: 3px;
+        }
+
+        .mass-card:hover,
+        .contact-item:hover {
+            transform: translateY(-6px);
+        }
+
+        .stat:hover {
+            transform: translateY(-5px);
+        }
+
+        footer .footer-youtube {
+            width: fit-content;
+            margin: 18px auto 22px;
+            padding: 11px 20px;
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 30px;
+            font-size: 12px;
+        }
+
+        footer .footer-youtube:hover {
+            background: rgba(255,255,255,.08);
+            transform: translateY(-4px);
+        }
+
+        footer .copyright {
+            margin-top: 12px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: .01ms !important;
+                transition-duration: .01ms !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+                filter: none;
+            }
+        }
+
         .reveal.active {
             opacity: 1;
-            transform: translateY(0) scale(1);
+            transform: translate(0, 0) scale(1);
             filter: blur(0);
         }
 
@@ -680,11 +761,10 @@
 
     <div class="topbar">
         <span>✦ Welcome to St. Antony's Church</span>
-        <a href="https://youtube.com/@st.antonyschurchperunnerma4833?si=AVkceu3jBy3NRID6" target="_blank" rel="noopener noreferrer" class="youtube-link">
-        <i class="fa-brands fa-youtube"></i>
-        YouTube Channel
-    </a>
+        <span>Perunnermangalam, Kerala</span>
     </div>
+
+    <div class="scroll-progress" id="scrollProgress"></div>
 
     <header>
         <nav class="navbar">
@@ -725,11 +805,11 @@
 
         <section id="about">
             <div class="about">
-                <div class="about-image reveal">
+                <div class="about-image reveal from-left">
                     <img src="new.png" alt="St. Antony's Church Perunnermangalam">
                 </div>
 
-                <div class="about-text reveal">
+                <div class="about-text reveal from-right">
                     <span>OUR PARISH</span>
                     <h2>A Home of Faith and Prayer</h2>
                     <p>
@@ -868,7 +948,7 @@
             </div>
 
             <div class="contact">
-                <div class="contact-info reveal">
+                <div class="contact-info reveal from-left">
                     <h3>Visit Us</h3>
 
                     <div class="contact-item">
@@ -909,7 +989,7 @@
                     </a>
                 </div>
 
-                <div class="map reveal">
+                <div class="map reveal from-right">
                     <iframe
                         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3933.5713408521365!2d76.2999589!3d9.63212715!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b087d641e3e12ff%3A0x63a69522f18c1ab4!2sJ8J2%2BR25%20St.Antony's%20Church%2C%20SH66%2C%20Perunneermangalam%2C%20Mararikkulam%20North%2C%20Keralam%20688530!5e0!3m2!1sen!2sin!4v1797837208182!5m2!1sen!2sin"
                         loading="lazy"
@@ -929,7 +1009,12 @@
         <p>Perunnermangalam, Chethy P.O., Cherthala, Kerala</p>
         <div class="footer-line"></div>
         <p>Faith • Hope • Love</p>
-        <p>© 2026 St. Antony's Church. All Rights Reserved.</p>
+        <a href="https://youtube.com/@st.antonyschurchperunnerma4833?si=AVkceu3jBy3NRID6"
+           target="_blank" rel="noopener noreferrer" class="youtube-link footer-youtube">
+            <i class="fa-brands fa-youtube"></i>
+            Subscribe to our YouTube Channel
+        </a>
+        <p class="copyright">© 2026 St. Antony's Church. All Rights Reserved.</p>
     </footer>
 
     <script>
@@ -965,9 +1050,21 @@
             threshold: 0.15
         });
 
-        revealElements.forEach(function(element) {
+        revealElements.forEach(function(element, index) {
+            element.style.transitionDelay = (index % 4) * 100 + "ms";
             observer.observe(element);
         });
+
+        const scrollProgress = document.getElementById("scrollProgress");
+
+        function updateScrollProgress() {
+            const pageHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = pageHeight > 0 ? (window.scrollY / pageHeight) * 100 : 0;
+            scrollProgress.style.width = progress + "%";
+        }
+
+        window.addEventListener("scroll", updateScrollProgress);
+        updateScrollProgress();
 
         const backToTop = document.getElementById("backToTop");
 
