@@ -12,6 +12,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
     <style>
 
@@ -267,6 +268,42 @@
             margin: 18px auto;
         }
 
+        .youtube-link {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .youtube-link i {
+            font-size: 18px;
+            color: #ff0000;
+        }
+
+        .youtube-link:hover {
+            color: #ff0000;
+        }
+
+        footer .footer-youtube {
+            width: fit-content;
+            margin: 18px auto 22px;
+            padding: 11px 20px;
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 30px;
+            font-size: 12px;
+        }
+
+        footer .footer-youtube:hover {
+            background: rgba(255,255,255,.08);
+            transform: translateY(-4px);
+        }
+
+        footer .copyright {
+            margin-top: 12px;
+        }
+
         /* RESPONSIVE DESIGN */
 
         @media(max-width: 850px) {
@@ -361,8 +398,8 @@
 
             </a>
 
-            <a href="index.html" class="back-home">
-                ← BACK TO HOME
+            <a href="index.html#gallery" class="back-home" id="backHome">
+                ← BACK
             </a>
 
         </nav>
@@ -469,9 +506,13 @@
 
         <p>Faith • Hope • Love</p>
 
-        <p>
-            © 2026 St. Antony's Church. All Rights Reserved.
-        </p>
+        <a href="https://youtube.com/@st.antonyschurchperunnerma4833?si=AVkceu3jBy3NRID6"
+           target="_blank" rel="noopener noreferrer" class="youtube-link footer-youtube">
+            <i class="fa-brands fa-youtube"></i>
+            Subscribe to our YouTube Channel
+        </a>
+
+        <p class="copyright">© 2026 St. Antony's Church. All Rights Reserved.</p>
 
     </footer>
 
@@ -479,6 +520,26 @@
     <!-- JAVASCRIPT -->
 
     <script>
+
+        const backHome = document.getElementById("backHome");
+
+        backHome.addEventListener("click", function(event) {
+            event.preventDefault();
+
+            if (document.referrer) {
+                try {
+                    const previousPage = new URL(document.referrer);
+
+                    if (previousPage.origin === window.location.origin && window.history.length > 1) {
+                        window.history.back();
+                        return;
+                    }
+                } catch (error) {
+                }
+            }
+
+            window.location.href = "index.html#gallery";
+        });
 
         const galleryImages = document.querySelectorAll(".gallery-item img");
 
